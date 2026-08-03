@@ -4,12 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Toolkit Manual del Dueño — Global 1080 Business Solutions</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='-131%200%20699%20999'%3E%3Crect%20x='-131'%20y='0'%20width='699'%20height='999'%20fill='%230B0633'/%3E%3Cg%20fill='%23FF4949'%3E%3Ccircle%20cx='215.7'%20cy='99.4'%20r='99.5'/%3E%3Ccircle%20cx='337.4'%20cy='295.5'%20r='99.5'/%3E%3Ccircle%20cx='216.0'%20cy='497.0'%20r='99.5'/%3E%3Ccircle%20cx='99.5'%20cy='698.5'%20r='99.5'/%3E%3Ccircle%20cx='222.9'%20cy='899.6'%20r='99.5'/%3E%3Cpath%20d='M%20249.00%20193.16%20A%2018.59%2018.59%200%200%201%20268.17%20224.04%20L%20304.10%20201.74%20A%2018.59%2018.59%200%200%201%20284.93%20170.86%20Z'/%3E%3Cpath%20d='M%20267.78%20366.59%20A%2021.38%2021.38%200%200%201%20246.31%20402.23%20L%20285.62%20425.91%20A%2021.38%2021.38%200%200%201%20307.09%20390.27%20Z'/%3E%3Cpath%20d='M%20148.43%20570.03%20A%2019.82%2019.82%200%200%201%20129.08%20603.50%20L%20167.07%20625.47%20A%2019.82%2019.82%200%200%201%20186.42%20592.00%20Z'/%3E%3Cpath%20d='M%20130.30%20793.11%20A%2021.82%2021.82%200%200%201%20152.50%20829.29%20L%20192.10%20804.99%20A%2021.82%2021.82%200%200%201%20169.90%20768.81%20Z'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
   /* ── TOKENS ─────────────────────────────────────────── */
   :root {
+    /* Global 1080 official brand marks */
+    --coral:      #FF4949;
+    --brand-navy: #0B0633;
+
     --navy:      #1B3A5C;
     --navy-deep: #0F2340;
     --gold:      #C9902A;
@@ -67,14 +72,18 @@
     padding: 14px 24px;
     max-width: 1140px; margin: 0 auto;
   }
-  .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-  .nav-logo-mark {
-    width: 40px; height: 40px; border-radius: 6px;
-    background: var(--navy);
-    display: flex; align-items: center; justify-content: center;
+  /* ── OFFICIAL GLOBAL 1080 LOGO ───────────────────────── */
+  .brand-mark { display: block; width: auto; fill: var(--coral); flex: none; }
+  .brand-rule { flex: none; width: 2px; border-radius: 2px; background: currentColor; opacity: .28; }
+  .brand-words {
     font-family: 'Playfair Display', serif;
-    font-weight: 900; font-size: 18px; color: var(--gold);
+    font-weight: 700; line-height: .95;
+    letter-spacing: -.005em;
   }
+
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-logo .brand-mark { height: 38px; }
+  .nav-logo .brand-rule { height: 46px; color: var(--navy); }
   .nav-logo-text { display: flex; flex-direction: column; }
   .nav-logo-text strong {
     font-family: 'Playfair Display', serif;
@@ -470,11 +479,13 @@
     pointer-events: none;
   }
   .about-card-logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 28px; font-weight: 900; color: var(--gold);
-    margin-bottom: 6px;
+    display: flex; align-items: center; gap: 18px;
+    margin-bottom: 10px;
   }
-  .about-card-sub { font-size: 11px; color: rgba(255,255,255,.45); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 24px; }
+  .about-card-logo .brand-mark { height: 78px; }
+  .about-card-logo .brand-rule { height: 98px; color: var(--white); opacity: .55; }
+  .about-card-logo .brand-words { font-size: 21px; color: var(--white); }
+  .about-card-sub { font-size: 11px; color: rgba(255,255,255,.45); letter-spacing: .08em; margin-bottom: 24px; }
   .about-card p { font-size: 14px; color: rgba(255,255,255,.75); line-height: 1.7; margin-bottom: 12px; }
   .about-card .contact-block {
     margin-top: 24px; padding-top: 20px;
@@ -492,11 +503,11 @@
     display: flex; align-items: center;
     justify-content: space-between; gap: 24px; flex-wrap: wrap;
   }
-  .footer-logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 20px; font-weight: 900; color: var(--gold);
-  }
-  .footer-logo span { font-size: 10px; display: block; color: rgba(255,255,255,.4); letter-spacing: .1em; text-transform: uppercase; margin-top: 2px; }
+  .footer-logo { display: flex; align-items: center; gap: 12px; }
+  .footer-logo .brand-mark { height: 44px; }
+  .footer-logo .brand-rule { height: 54px; color: var(--white); opacity: .5; }
+  .footer-logo .brand-words { font-size: 17px; color: var(--white); }
+  .footer-logo span { font-family: 'Source Sans 3', sans-serif; font-size: 10px; font-weight: 400; display: block; color: rgba(255,255,255,.4); letter-spacing: .1em; text-transform: uppercase; margin-top: 4px; }
   .footer-links { display: flex; gap: 20px; }
   .footer-links a { color: rgba(255,255,255,.45); font-size: 12px; text-decoration: none; }
   .footer-links a:hover { color: var(--gold); }
@@ -528,6 +539,22 @@
 </head>
 <body>
 
+<!-- ── OFFICIAL GLOBAL 1080 BUSINESS SOLUTIONS LOGO MARK (vector, single-file) ──
+     Five connected nodes · Coral #FF4949 · reused via <use href="#g1080-mark"> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="g1080-mark" viewBox="0 0 437 999">
+    <circle cx="215.7" cy="99.4" r="99.5"/>
+    <circle cx="337.4" cy="295.5" r="99.5"/>
+    <circle cx="216.0" cy="497.0" r="99.5"/>
+    <circle cx="99.5" cy="698.5" r="99.5"/>
+    <circle cx="222.9" cy="899.6" r="99.5"/>
+    <path d="M 249.00 193.16 A 18.59 18.59 0 0 1 268.17 224.04 L 304.10 201.74 A 18.59 18.59 0 0 1 284.93 170.86 Z"/>
+    <path d="M 267.78 366.59 A 21.38 21.38 0 0 1 246.31 402.23 L 285.62 425.91 A 21.38 21.38 0 0 1 307.09 390.27 Z"/>
+    <path d="M 148.43 570.03 A 19.82 19.82 0 0 1 129.08 603.50 L 167.07 625.47 A 19.82 19.82 0 0 1 186.42 592.00 Z"/>
+    <path d="M 130.30 793.11 A 21.82 21.82 0 0 1 152.50 829.29 L 192.10 804.99 A 21.82 21.82 0 0 1 169.90 768.81 Z"/>
+  </symbol>
+</svg>
+
 <!-- TOP BAR -->
 <div class="topbar">
   📘 Toolkit gratuito del libro <em>Manual del Dueño</em> — Descarga todas las plantillas &nbsp;·&nbsp;
@@ -538,7 +565,8 @@
 <nav>
   <div class="nav-inner">
     <a href="https://www.global1080.com" class="nav-logo">
-      <div class="nav-logo-mark">G</div>
+      <svg class="brand-mark" viewBox="0 0 437 999" role="img" aria-label="Global 1080 Business Solutions"><use href="#g1080-mark"/></svg>
+      <span class="brand-rule"></span>
       <div class="nav-logo-text">
         <strong>Global 1080</strong>
         <span>Business Solutions</span>
@@ -1126,8 +1154,12 @@
         </div>
       </div>
       <div class="about-card">
-        <div class="about-card-logo">Global 1080</div>
-        <div class="about-card-sub">Business Solutions</div>
+        <div class="about-card-logo">
+          <svg class="brand-mark" viewBox="0 0 437 999" role="img" aria-label="Global 1080 Business Solutions"><use href="#g1080-mark"/></svg>
+          <span class="brand-rule"></span>
+          <div class="brand-words">Global<br>1080<br>Business<br>Solutions</div>
+        </div>
+        <div class="about-card-sub">Your Experienced Guide to Success!</div>
         <p><strong style="color:var(--white);">Raúl Burgos</strong> — Presidente y Socio Director. Ejecutivo C-level y consultor estratégico con más de 30 años impulsando crecimiento, expansión y transformación operacional en EE.UU. y Latinoamérica.</p>
         <p>Ha liderado operaciones en telecomunicaciones, Fintech, tecnología y servicios. Roles de CEO, COO y Director de Desarrollo de Negocios. MBA en Comercio Internacional y Marketing.</p>
         <p style="font-size:13px; color:rgba(255,255,255,.5);">Multilingüe: español · inglés · portugués</p>
@@ -1148,8 +1180,12 @@
   <div class="container">
     <div class="footer-inner">
       <div class="footer-logo">
-        Global 1080
-        <span>Business Solutions · www.global1080.com</span>
+        <svg class="brand-mark" viewBox="0 0 437 999" role="img" aria-label="Global 1080 Business Solutions"><use href="#g1080-mark"/></svg>
+        <span class="brand-rule"></span>
+        <div class="brand-words">
+          Global 1080
+          <span>Business Solutions · www.global1080.com</span>
+        </div>
       </div>
       <div class="footer-links">
         <a href="https://www.global1080.com">Inicio</a>
