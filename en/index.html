@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Owner's Manual Toolkit — Global 1080 Business Solutions</title>
+<meta name="description" content="Download 8 free Excel templates for small business owners: role scorecard, KPI dashboard, SOP, authority matrix, cash flow, meeting minutes, risk plan and 30-60-90 plan.">
+<link rel="alternate" hreflang="es" href="https://www.g1080toolkit.com/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.g1080toolkit.com/pt/">
+<link rel="alternate" hreflang="en-US" href="https://www.g1080toolkit.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://www.g1080toolkit.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  /* ── TOKENS ─────────────────────────────────────────── */
+  :root {
+    --navy:      #1B3A5C;
+    --navy-deep: #0F2340;
+    --gold:      #C9902A;
+    --gold-lite: #F5E6C8;
+    --gold-pale: #FDF8EE;
+    --white:     #FFFFFF;
+    --off-white: #F8F7F4;
+    --light:     #EEF2F7;
+    --mid:       #CBD5E1;
+    --text:      #1A1A1A;
+    --muted:     #64748B;
+    --success:   #1B6B2E;
+    --radius:    6px;
+    --shadow:    0 4px 24px rgba(27,58,92,.10);
+    --shadow-lg: 0 12px 48px rgba(27,58,92,.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--off-white);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── UTILITIES ───────────────────────────────────────── */
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+  .serif { font-family: 'Playfair Display', serif; }
+
+  /* ── TOPBAR ──────────────────────────────────────────── */
+  .topbar {
+    background: var(--navy-deep);
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-align: center;
+    padding: 8px 0;
+    text-transform: uppercase;
+  }
+  .topbar a { color: var(--gold); text-decoration: underline; }
+
+  /* ── NAV ─────────────────────────────────────────────── */
+  nav {
+    background: var(--white);
+    border-bottom: 3px solid var(--gold);
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,.08);
+  }
+  .nav-inner {
+    display: flex; align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    max-width: 1140px; margin: 0 auto;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .nav-logo-mark {
+    width: 40px; height: 40px; border-radius: 6px;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900; font-size: 18px; color: var(--gold);
+  }
+  .nav-logo-text { display: flex; flex-direction: column; }
+  .nav-logo-text strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px; color: var(--navy); line-height: 1.1;
+  }
+  .nav-logo-text span { font-size: 10px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { color: var(--navy); font-size: 14px; font-weight: 600; text-decoration: none; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: var(--white);
+    font-size: 13px; font-weight: 700;
+    padding: 9px 20px; border-radius: var(--radius);
+    text-decoration: none; white-space: nowrap;
+    transition: background .2s;
+  }
+  .nav-cta:hover { background: var(--navy); }
+
+  /* ── HERO ────────────────────────────────────────────── */
+  .hero {
+    background: var(--navy);
+    position: relative; overflow: hidden;
+    padding: 80px 0 72px;
+  }
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 90% 50%, rgba(201,144,42,.13) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 80% at 5% 20%, rgba(255,255,255,.04) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 60px; align-items: center;
+    position: relative; z-index: 1;
+  }
+  .hero-kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,144,42,.18);
+    color: var(--gold); border: 1px solid rgba(201,144,42,.35);
+    font-size: 11px; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; padding: 5px 12px; border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .hero-kicker::before { content: "●"; font-size: 8px; }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 4vw, 52px);
+    line-height: 1.15;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .hero h1 em { font-style: normal; color: var(--gold); }
+  .hero-sub {
+    color: rgba(255,255,255,.72);
+    font-size: 17px; line-height: 1.65;
+    margin-bottom: 32px; max-width: 560px;
+  }
+  .hero-stats {
+    display: flex; gap: 32px; margin-bottom: 36px;
+  }
+  .hero-stat { display: flex; flex-direction: column; }
+  .hero-stat strong {
+    font-size: 28px; font-weight: 700; color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    line-height: 1;
+  }
+  .hero-stat span { font-size: 12px; color: rgba(255,255,255,.55); margin-top: 3px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--gold); color: var(--white);
+    font-weight: 700; font-size: 15px;
+    padding: 13px 26px; border-radius: var(--radius);
+    text-decoration: none; transition: all .2s;
+    box-shadow: 0 4px 16px rgba(201,144,42,.4);
+  }
+  .btn-primary:hover { background: #a8771f; transform: translateY(-1px); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: var(--white);
+    font-weight: 600; font-size: 15px;
+    padding: 13px 26px; border-radius: var(--radius);
+    border: 1.5px solid rgba(255,255,255,.3);
+    text-decoration: none; transition: all .2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* book mockup */
+  .hero-book {
+    display: flex; justify-content: flex-end; position: relative;
+  }
+  .book-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 28px 24px 24px;
+    box-shadow: var(--shadow-lg);
+    width: 320px;
+    position: relative;
+  }
+  .book-card::before {
+    content: "";
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--navy), var(--gold));
+    border-radius: 12px 12px 0 0;
+  }
+  .book-title-block {
+    background: var(--navy);
+    border-radius: 8px;
+    padding: 22px 20px 18px;
+    margin-bottom: 18px;
+    text-align: center;
+  }
+  .book-title-block .bt-eyebrow {
+    font-size: 9px; font-weight: 700; letter-spacing: .14em;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 8px;
+  }
+  .book-title-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; color: var(--white); line-height: 1.25;
+  }
+  .book-title-block h3 span { color: var(--gold); }
+  .book-title-block p {
+    font-size: 11px; color: rgba(255,255,255,.55);
+    font-style: italic; margin-top: 8px;
+  }
+  .book-includes { font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 12px; }
+  .book-template-list { display: flex; flex-direction: column; gap: 7px; }
+  .btl-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; color: var(--text);
+  }
+  .btl-icon {
+    width: 26px; height: 26px; border-radius: 5px;
+    background: var(--light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; flex-shrink: 0;
+  }
+
+  /* ── SECTION CHROME ──────────────────────────────────── */
+  .section-header {
+    text-align: center; max-width: 680px; margin: 0 auto 60px;
+  }
+  .section-header .eyebrow {
+    display: inline-block;
+    font-size: 11px; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--gold);
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 4px; margin-bottom: 14px;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 3vw, 38px);
+    color: var(--navy); line-height: 1.2; margin-bottom: 14px;
+  }
+  .section-header p { font-size: 16px; color: var(--muted); line-height: 1.7; }
+
+  /* ── HOW IT WORKS ────────────────────────────────────── */
+  .how-section { padding: 80px 0; background: var(--white); }
+  .steps-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 32px; position: relative;
+  }
+  .steps-grid::before {
+    content: "";
+    position: absolute; top: 32px; left: 12%; right: 12%; height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--mid));
+    z-index: 0;
+  }
+  .step-card {
+    text-align: center; position: relative; z-index: 1;
+    padding: 0 8px;
+  }
+  .step-num {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: var(--navy); color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+    box-shadow: 0 4px 16px rgba(27,58,92,.25);
+  }
+  .step-card h4 {
+    font-size: 15px; font-weight: 700; color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .step-card p { font-size: 13px; color: var(--muted); }
+
+  /* ── TEMPLATES GRID ──────────────────────────────────── */
+  .templates-section { padding: 80px 0; background: var(--off-white); }
+  .templates-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 28px;
+  }
+  .template-card {
+    background: var(--white);
+    border-radius: 10px;
+    border: 1.5px solid var(--mid);
+    overflow: hidden;
+    transition: all .25s;
+    display: flex; flex-direction: column;
+    box-shadow: var(--shadow);
+  }
+  .template-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+  }
+  .tc-header {
+    padding: 20px 22px 16px;
+    background: var(--navy);
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .tc-icon {
+    width: 46px; height: 46px; border-radius: 8px;
+    background: rgba(201,144,42,.18);
+    border: 1.5px solid rgba(201,144,42,.35);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .tc-title-block { flex: 1; }
+  .tc-num {
+    font-size: 10px; font-weight: 700; letter-spacing: .1em;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 4px;
+  }
+  .tc-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px; color: var(--white); line-height: 1.25;
+  }
+  .tc-body { padding: 18px 22px; flex: 1; }
+  .tc-desc { font-size: 14px; color: var(--muted); margin-bottom: 14px; line-height: 1.6; }
+  .tc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .tc-tag {
+    font-size: 11px; font-weight: 600; padding: 3px 9px;
+    border-radius: 20px; background: var(--light); color: var(--navy);
+  }
+  .tc-features { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .tc-features li {
+    font-size: 13px; color: var(--text);
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .tc-features li::before {
+    content: "▸"; color: var(--gold); font-size: 11px;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .tc-footer {
+    padding: 14px 22px 18px;
+    border-top: 1px solid var(--light);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .tc-chapter { font-size: 11px; color: var(--muted); font-style: italic; }
+  .tc-dl {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--gold); color: var(--white);
+    font-size: 12px; font-weight: 700;
+    padding: 7px 14px; border-radius: var(--radius);
+    text-decoration: none; transition: background .2s;
+    cursor: pointer; border: none;
+  }
+  .tc-dl:hover { background: var(--navy); }
+
+  /* ── ALL DOWNLOAD CTA ────────────────────────────────── */
+  .dl-all-section {
+    padding: 64px 0;
+    background: linear-gradient(135deg, var(--navy) 0%, #0F2340 100%);
+    position: relative; overflow: hidden;
+  }
+  .dl-all-section::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 85% 50%, rgba(201,144,42,.15), transparent 70%);
+    pointer-events: none;
+  }
+  .dl-all-inner {
+    position: relative; z-index: 1;
+    display: flex; align-items: center;
+    justify-content: space-between; gap: 40px; flex-wrap: wrap;
+  }
+  .dl-all-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 3vw, 36px);
+    color: var(--white); margin-bottom: 10px;
+  }
+  .dl-all-text h2 em { font-style: normal; color: var(--gold); }
+  .dl-all-text p { color: rgba(255,255,255,.65); font-size: 16px; max-width: 480px; }
+  .dl-all-actions { display: flex; gap: 14px; flex-wrap: wrap; flex-shrink: 0; }
+  .badge-row {
+    display: flex; gap: 16px; margin-top: 16px; flex-wrap: wrap;
+  }
+  .badge {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; color: rgba(255,255,255,.55);
+  }
+  .badge::before { content: "✓"; color: var(--gold); font-weight: 700; }
+
+  /* ── CHAPTER MAP ─────────────────────────────────────── */
+  .chapters-section { padding: 80px 0; background: var(--white); }
+  .chapters-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .ch-card {
+    border: 1.5px solid var(--mid);
+    border-radius: 8px; padding: 16px 18px;
+    display: flex; align-items: flex-start; gap: 14px;
+    transition: border-color .2s;
+  }
+  .ch-card:hover { border-color: var(--gold); }
+  .ch-num {
+    width: 36px; height: 36px; flex-shrink: 0;
+    border-radius: 6px; background: var(--navy);
+    color: var(--gold); font-family: 'Playfair Display', serif;
+    font-size: 14px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ch-content { flex: 1; }
+  .ch-content h4 { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+  .ch-content p { font-size: 12px; color: var(--muted); }
+  .ch-tag {
+    font-size: 10px; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--gold);
+    background: var(--gold-pale);
+    padding: 2px 7px; border-radius: 20px;
+    display: inline-block; margin-top: 5px;
+  }
+
+  /* ── TESTIMONIAL STRIP ───────────────────────────────── */
+  .proof-section {
+    padding: 60px 0; background: var(--gold-pale);
+    border-top: 3px solid var(--gold-lite);
+    border-bottom: 3px solid var(--gold-lite);
+  }
+  .proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .proof-card {
+    background: var(--white); border-radius: 10px;
+    padding: 24px 22px; box-shadow: var(--shadow);
+  }
+  .proof-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; color: var(--gold); line-height: 1;
+    margin-bottom: 8px;
+  }
+  .proof-text {
+    font-size: 14px; color: var(--text); line-height: 1.65;
+    font-style: italic; margin-bottom: 16px;
+  }
+  .proof-author { display: flex; align-items: center; gap: 10px; }
+  .proof-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--navy); color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-weight: 700; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .proof-name { font-size: 13px; font-weight: 700; color: var(--navy); }
+  .proof-role { font-size: 11px; color: var(--muted); }
+
+  /* ── ABOUT SECTION ───────────────────────────────────── */
+  .about-section {
+    padding: 80px 0; background: var(--off-white);
+  }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+  .about-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 3vw, 36px);
+    color: var(--navy); margin-bottom: 16px;
+  }
+  .about-text h2 em { font-style: normal; color: var(--gold); }
+  .about-text p { font-size: 15px; color: var(--muted); line-height: 1.75; margin-bottom: 14px; }
+  .about-services { list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 24px 0; }
+  .about-services li {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; font-weight: 600; color: var(--navy);
+  }
+  .about-services li::before {
+    content: "▸"; color: var(--gold); font-size: 12px; flex-shrink: 0;
+  }
+  .about-card {
+    background: var(--navy); border-radius: 12px;
+    padding: 32px 28px;
+    position: relative; overflow: hidden;
+  }
+  .about-card::before {
+    content: "";
+    position: absolute; bottom: -40px; right: -40px;
+    width: 160px; height: 160px; border-radius: 50%;
+    background: rgba(201,144,42,.12);
+    pointer-events: none;
+  }
+  .about-card-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 900; color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .about-card-sub { font-size: 11px; color: rgba(255,255,255,.45); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 24px; }
+  .about-card p { font-size: 14px; color: rgba(255,255,255,.75); line-height: 1.7; margin-bottom: 12px; }
+  .about-card .contact-block {
+    margin-top: 24px; padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.12);
+  }
+  .about-card .contact-item { font-size: 13px; color: var(--gold); margin-bottom: 5px; }
+  .about-card .contact-item a { color: var(--gold); }
+
+  /* ── FOOTER ──────────────────────────────────────────── */
+  footer {
+    background: var(--navy-deep);
+    padding: 40px 0 24px;
+  }
+  .footer-inner {
+    display: flex; align-items: center;
+    justify-content: space-between; gap: 24px; flex-wrap: wrap;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 900; color: var(--gold);
+  }
+  .footer-logo span { font-size: 10px; display: block; color: rgba(255,255,255,.4); letter-spacing: .1em; text-transform: uppercase; margin-top: 2px; }
+  .footer-links { display: flex; gap: 20px; }
+  .footer-links a { color: rgba(255,255,255,.45); font-size: 12px; text-decoration: none; }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy { font-size: 11px; color: rgba(255,255,255,.3); text-align: right; }
+  .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,.08); margin: 24px 0 16px; }
+
+  /* ── ANIMATIONS ──────────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-content { animation: fadeUp .7s ease both; }
+  .hero-book    { animation: fadeUp .7s .15s ease both; }
+
+  /* ── RESPONSIVE ──────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .hero-grid, .about-grid { grid-template-columns: 1fr; }
+    .hero-book { justify-content: center; }
+    .steps-grid { grid-template-columns: repeat(2,1fr); }
+    .steps-grid::before { display: none; }
+    .proof-grid { grid-template-columns: 1fr; }
+    .dl-all-inner { flex-direction: column; text-align: center; }
+    .dl-all-inner .badge-row { justify-content: center; }
+    .nav-links { display: none; }
+    .footer-inner { flex-direction: column; text-align: center; }
+    .footer-copy { text-align: center; }
+  }
+
+  /* ── LANGUAGE SWITCH ─────────────────────────────────── */
+  .nav-right { display: flex; align-items: center; gap: 14px; }
+  .lang-switch { display: flex; border: 1.5px solid var(--mid); border-radius: 20px; overflow: hidden; }
+  .lang-switch a, .lang-switch span { font-size: 12px; font-weight: 700; padding: 6px 11px; text-decoration: none; color: var(--navy); }
+  .lang-switch span { background: var(--navy); color: var(--gold); }
+  .lang-switch a:hover { color: var(--gold); }
+  .lang-switch a:focus-visible, .nav-cta:focus-visible, .tc-dl:focus-visible, .btn-primary:focus-visible, .btn-outline:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  /* ── WHO IT IS FOR (replaces testimonial strip) ──────── */
+  .who-title { font-family: 'Playfair Display', serif; font-size: 19px; color: var(--navy); margin-bottom: 8px; }
+  .who-text { font-size: 14px; color: var(--text); line-height: 1.65; }
+  @media (max-width: 560px) { .nav-cta { display: none; } .hero-stats { gap: 20px; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="topbar">📘 Free toolkit from the book <em>Manual del Dueño</em> (Owner's Manual) — Download every template &nbsp;·&nbsp; <a href="https://www.global1080.com">global1080.com</a></div>
+<nav>
+  <div class="nav-inner">
+    <a href="https://www.global1080.com" class="nav-logo"><div class="nav-logo-mark">G</div><div class="nav-logo-text"><strong>Global 1080</strong><span>Business Solutions</span></div></a>
+    <ul class="nav-links"><li><a href="#templates">Templates</a></li><li><a href="#como-usar">How to use</a></li><li><a href="#capitulos">Chapters</a></li><li><a href="#nosotros">About us</a></li></ul>
+    <div class="nav-right"><div class="lang-switch" role="navigation" aria-label="Language"><a href="../" hreflang="es" lang="es">ES</a><a href="../pt/" hreflang="pt-BR" lang="pt-BR">PT</a><span aria-current="true">EN</span></div><a href="#dl-all" class="nav-cta">⬇ Download All</a></div>
+  </div>
+</nav>
+<section class="hero">
+  <div class="container"><div class="hero-grid">
+    <div class="hero-content">
+      <div class="hero-kicker">Free Toolkit · Owner's Manual</div>
+      <h1>The <em>8 templates</em> that put a system in place in your business</h1>
+      <p class="hero-sub">Download the complete toolkit from Raúl Burgos's book <em>Manual del Dueño</em> (The Owner's Manual). Scorecards, KPIs, SOPs, authority matrices and more — in English, in US dollars, ready to use today.</p>
+      <div class="hero-stats"><div class="hero-stat"><strong>8</strong><span>Excel templates</span></div><div class="hero-stat"><strong>16</strong><span>Chapters covered</span></div><div class="hero-stat"><strong>90</strong><span>Days to implement</span></div></div>
+      <div class="hero-actions"><a href="#dl-all" class="btn-primary">⬇ Download the Full Toolkit</a><a href="#templates" class="btn-outline">See the templates →</a></div>
+    </div>
+    <div class="hero-book"><div class="book-card">
+      <div class="book-title-block"><p class="bt-eyebrow">The Owner's Manual</p><h3>Manual del <span>Dueño</span></h3><p>Organization, Delegation and Control of the Business · Spanish edition</p></div>
+      <p class="book-includes">Includes all 8 toolkit templates:</p>
+      <div class="book-template-list"><div class="btl-item"><div class="btl-icon">👤</div> T1 · Role Scorecard</div><div class="btl-item"><div class="btl-icon">📊</div> T2 · KPI Dashboard</div><div class="btl-item"><div class="btl-icon">📋</div> T3 · SOP</div><div class="btl-item"><div class="btl-icon">🔑</div> T4 · Authority Matrix</div><div class="btl-item"><div class="btl-icon">💰</div> T5 · Cash Flow</div><div class="btl-item"><div class="btl-icon">📝</div> T6 · Meeting Minutes</div><div class="btl-item"><div class="btl-icon">🛡</div> T7 · Risk Plan</div><div class="btl-item"><div class="btl-icon">🗓</div> T8 · 30–60–90 Plan</div></div>
+    </div></div>
+  </div></div>
+</section>
+<section class="how-section" id="como-usar"><div class="container">
+  <div class="section-header"><span class="eyebrow">How to use the toolkit</span><h2>From the book to your operation in 4 steps</h2><p>Every template is built to use as is. You need no technical background — just your knowledge of the business.</p></div>
+  <div class="steps-grid"><div class="step-card"><div class="step-num">1</div><h4>Download the templates</h4><p>Get the full toolkit in Excel, ready to open on any device.</p></div><div class="step-card"><div class="step-num">2</div><h4>Read the matching chapter</h4><p>Each template points to the chapter of the book that explains how to use it.</p></div><div class="step-card"><div class="step-num">3</div><h4>Fill in the minimum</h4><p>Don't aim for perfect. Fill in what you know today and improve it week by week.</p></div><div class="step-card"><div class="step-num">4</div><h4>Build it into your week</h4><p>The templates live in your meetings and audits — not in a forgotten folder.</p></div></div>
+</div></section>
+<section class="templates-section" id="templates"><div class="container">
+  <div class="section-header"><span class="eyebrow">The 8 Templates</span><h2>Everything you need to build the system</h2><p>Designed alongside the book. They cover the 5 operating pillars: organization, processes, metrics, people and finance.</p></div>
+  <div class="templates-grid"><div class="template-card">
+  <div class="tc-header"><div class="tc-icon">👤</div><div class="tc-title-block"><div class="tc-num">Template 1</div><div class="tc-title">Role Scorecard</div></div></div>
+  <div class="tc-body"><p class="tc-desc">Defines responsibilities, results and KPIs for each person. Turns a job title into a role with real clarity.</p><div class="tc-tags"><span class="tc-tag">Organization</span><span class="tc-tag">People</span><span class="tc-tag">KPIs</span></div><ul class="tc-features"><li>Complete role details and business engine</li><li>Up to 8 responsibilities with expected result and evidence</li><li>KPI section with a green/yellow/red traffic light</li><li>Authority block: what the role can decide without asking</li><li>Weekly/monthly reporting template</li></ul></div>
+  <div class="tc-footer"><span class="tc-chapter">Chapters 4 and 8</span><a href="toolkit_files/T1_Role_Scorecard.xlsx" class="tc-dl dl" data-file="T1_Role_Scorecard.xlsx" download>⬇ Download</a></div>
+</div><div class="template-card">
+  <div class="tc-header"><div class="tc-icon">📊</div><div class="tc-title-block"><div class="tc-num">Template 2</div><div class="tc-title">Owner's KPI Dashboard</div></div></div>
+  <div class="tc-body"><p class="tc-desc">The owner's 12 core indicators, organized by area, with a weekly traffic light and room for actions.</p><div class="tc-tags"><span class="tc-tag">Metrics</span><span class="tc-tag">Control</span><span class="tc-tag">Weekly</span></div><ul class="tc-features"><li>4 areas: Sales, Operations, Customer, Finance</li><li>Green / Yellow / Red ranges that you set</li><li>Tracking for 4 consecutive weeks</li><li>Weekly traffic-light summary with priority actions</li><li>Target and description for every KPI</li></ul></div>
+  <div class="tc-footer"><span class="tc-chapter">Chapter 8</span><a href="toolkit_files/T2_KPI_Dashboard.xlsx" class="tc-dl dl" data-file="T2_KPI_Dashboard.xlsx" download>⬇ Download</a></div>
+</div><div class="template-card">
+  <div class="tc-header"><div class="tc-icon">📋</div><div class="tc-title-block"><div class="tc-num">Template 3</div><div class="tc-title">SOP — Standard Operating Procedure</div></div></div>
+  <div class="tc-body"><p class="tc-desc">Document any repeatable process in 45 minutes, with a built-in quality checklist and KPI.</p><div class="tc-tags"><span class="tc-tag">Processes</span><span class="tc-tag">Standards</span><span class="tc-tag">Quality</span></div><ul class="tc-features"><li>Process details, goal and scope</li><li>Up to 15 steps with owner and maximum time</li><li>Required-evidence column for each step</li><li>Quality checklist with 8 verifiable items</li><li>Process KPI with built-in traffic light</li></ul></div>
+  <div class="tc-footer"><span class="tc-chapter">Chapter 7</span><a href="toolkit_files/T3_SOP_Standard_Operating_Procedure.xlsx" class="tc-dl dl" data-file="T3_SOP_Standard_Operating_Procedure.xlsx" download>⬇ Download</a></div>
+</div><div class="template-card">
+  <div class="tc-header"><div class="tc-icon">🔑</div><div class="tc-title-block"><div class="tc-num">Template 4</div><div class="tc-title">Authority Matrix</div></div></div>
+  <div class="tc-body"><p class="tc-desc">Defines who can decide what, up to what dollar amount, and what is never delegated. The end of the bottleneck.</p><div class="tc-tags"><span class="tc-tag">Delegation</span><span class="tc-tag">Control</span><span class="tc-tag">Decisions</span></div><ul class="tc-features"><li>Part A: authority by spending amount (3 levels)</li><li>Part B: authority by type of decision (4 types)</li><li>Preset red lines that cannot be delegated</li><li>Special conditions and required evidence</li><li>10 decision types included</li></ul></div>
+  <div class="tc-footer"><span class="tc-chapter">Chapter 6</span><a href="toolkit_files/T4_Authority_Matrix.xlsx" class="tc-dl dl" data-file="T4_Authority_Matrix.xlsx" download>⬇ Download</a></div>
+</div><div class="template-card">
+  <div class="tc-header"><div class="tc-icon">💰</div><div class="tc-title-block"><div class="tc-num">Template 5</div><div class="tc-title">Cash Flow and Financial Control</div></div></div>
+  <div class="tc-body"><p class="tc-desc">Weekly cash flow, monthly budget and accounts receivable aging. Financial control without being an accountant.</p><div class="tc-tags"><span class="tc-tag">Finance</span><span class="tc-tag">Cash</span><span class="tc-tag">Collections</span></div><ul class="tc-features"><li>4-week cash flow: cash in vs. cash out with automatic totals</li><li>A/R aging: 0–30 / 31–60 / 61–90 / 90+</li><li>Monthly budget: Actual vs. Budget with % variance</li><li>Automatic traffic light for each budget line</li><li>Live formulas — nothing to calculate by hand</li></ul></div>
+  <div class="tc-footer"><span class="tc-chapter">Chapter 12</span><a href="toolkit_files/T5_Cash_Flow_Financial_Control.xlsx" class="tc-dl dl" data-file="T5_Cash_Flow_Financial_Control.xlsx" download>⬇ Download</a></div>
+</div><div class="template-card">
+  <div class="tc-header"><div class="tc-icon">📝</div><div class="tc-title-block"><div class="tc-num">Template 6</div><div class="tc-title">Weekly Meeting Minutes</div></div></div>
+  <div class="tc-body"><p class="tc-desc">Structures your operations and sales meetings so they always end with actions, owners and due dates.</p><div class="tc-tags"><span class="tc-tag">Meetings</span><span class="tc-tag">Management</span><span class="tc-tag">Follow-up</span></div><ul class="tc-features"><li>KPI review with weekly results</li><li>Issues section with root cause and priority</li><li>Log of decisions made, with approver</li><li>Action plan: 10 commitments with due dates</li><li>Follow-up on last week's actions</li></ul></div>
+  <div class="tc-footer"><span class="tc-chapter">Chapter 9</span><a href="toolkit_files/T6_Meeting_Minutes.xlsx" class="tc-dl dl" data-file="T6_Meeting_Minutes.xlsx" download>⬇ Download</a></div>
+</div><div class="template-card">
+  <div class="tc-header"><div class="tc-icon">🛡</div><div class="tc-title-block"><div class="tc-num">Template 7</div><div class="tc-title">Risk and Continuity Plan</div></div></div>
+  <div class="tc-body"><p class="tc-desc">Identify, assess and plan for the 10 most common risks for small businesses. Includes an incident protocol.</p><div class="tc-tags"><span class="tc-tag">Risk</span><span class="tc-tag">Continuity</span><span class="tc-tag">Security</span></div><ul class="tc-features"><li>Risk matrix: likelihood × impact with automatic priority</li><li>10 preset small-business risks</li><li>Minimum viable continuity plan with 8 critical items</li><li>Incident protocol: the first 2 hours, step by step</li><li>Critical access: bank accounts, passwords and owners</li></ul></div>
+  <div class="tc-footer"><span class="tc-chapter">Chapter 14</span><a href="toolkit_files/T7_Risk_Continuity_Plan.xlsx" class="tc-dl dl" data-file="T7_Risk_Continuity_Plan.xlsx" download>⬇ Download</a></div>
+</div><div class="template-card">
+  <div class="tc-header"><div class="tc-icon">🗓</div><div class="tc-title-block"><div class="tc-num">Template 8</div><div class="tc-title">30–60–90 Implementation Plan</div></div></div>
+  <div class="tc-body"><p class="tc-desc">Your complete roadmap to put the system in place in 90 days. Goals, owners, due dates and success indicators.</p><div class="tc-tags"><span class="tc-tag">Implementation</span><span class="tc-tag">Planning</span><span class="tc-tag">90 Days</span></div><ul class="tc-features"><li>Phase 1 (Days 1–30): System foundation</li><li>Phase 2 (Days 31–60): Process standardization</li><li>Phase 3 (Days 61–90): Control and continuous improvement</li><li>% complete and status for every action</li><li>Plan success indicators with target and actual result</li></ul></div>
+  <div class="tc-footer"><span class="tc-chapter">Chapter 16</span><a href="toolkit_files/T8_30-60-90_Implementation_Plan.xlsx" class="tc-dl dl" data-file="T8_30-60-90_Implementation_Plan.xlsx" download>⬇ Download</a></div>
+</div></div>
+</div></section>
+<section class="dl-all-section" id="dl-all"><div class="container"><div class="dl-all-inner">
+  <div class="dl-all-text"><h2>Download the <em>full toolkit</em> now</h2><p>8 Excel templates, ready to use. No sign-up, no cost, no strings attached — the free companion to the book.</p><div class="badge-row"><span class="badge">8 Excel templates</span><span class="badge">Live formulas included</span><span class="badge">Instant download</span><span class="badge">Completely free</span></div></div>
+  <div class="dl-all-actions">
+    <a href="toolkit_files/Owners_Manual_Toolkit.zip" class="btn-primary dl" data-file="Owners_Manual_Toolkit.zip" download style="flex-direction:column; align-items:flex-start; gap:2px; padding: 16px 28px;"><span style="font-size:11px; opacity:.8; font-weight:400;">One ZIP file</span><span>Download all 8 templates</span></a>
+    <a href="#templates" class="btn-outline" style="flex-direction:column; align-items:flex-start; gap:2px; padding: 16px 28px; border-color: var(--gold); color: var(--gold);"><span style="font-size:11px; opacity:.8; font-weight:400;">One at a time</span><span>See each template →</span></a>
+  </div>
+</div></div></section>
+<section class="chapters-section" id="capitulos"><div class="container">
+  <div class="section-header"><span class="eyebrow">The full book</span><h2>16 chapters, one system</h2><p>Each chapter of the book builds on the one before. The toolkit templates map directly to the action chapters. The book is published in Spanish as <em>Manual del Dueño</em>; a Brazilian Portuguese edition, <em>Manual do Dono</em>, is coming soon.</p></div>
+  <div class="chapters-grid"><div class="ch-card"><div class="ch-num">1</div><div class="ch-content"><h4>From "firefighter" owner to strategist</h4><p>The hidden costs of chaos and the cycle that keeps it going.</p></div></div><div class="ch-card"><div class="ch-num">2</div><div class="ch-content"><h4>The 7 Principles of the Owner's Manual</h4><p>The compass behind every decision in the system.</p></div></div><div class="ch-card"><div class="ch-num">3</div><div class="ch-content"><h4>Diagnosis: where your operation breaks</h4><p>The 4 types of chaos and how to choose what to fix first.</p></div></div><div class="ch-card"><div class="ch-num">4</div><div class="ch-content"><h4>A simple org structure</h4><p>The 4 engines, roles and scorecards.</p><span class="ch-tag">T1 · Role Scorecard</span></div></div><div class="ch-card"><div class="ch-num">5</div><div class="ch-content"><h4>Real delegation: let go without losing control</h4><p>The delegation ladder and the 1–3–1 Method.</p></div></div><div class="ch-card"><div class="ch-num">6</div><div class="ch-content"><h4>Authority matrix</h4><p>Decisions, dollar limits and red lines that are never delegated.</p><span class="ch-tag">T4 · Authority Matrix</span></div></div><div class="ch-card"><div class="ch-num">7</div><div class="ch-content"><h4>SOPs and checklists: document to repeat</h4><p>How to write an SOP in 45 minutes.</p><span class="ch-tag">T3 · SOP</span></div></div><div class="ch-card"><div class="ch-num">8</div><div class="ch-content"><h4>KPIs and scorecards: manage by the numbers</h4><p>The owner's core dashboard of 12 indicators.</p><span class="ch-tag">T2 · KPI Dashboard</span></div></div><div class="ch-card"><div class="ch-num">9</div><div class="ch-content"><h4>Management rhythm: meetings that work</h4><p>Operations (45 min), sales (30 min), financial (90 min).</p><span class="ch-tag">T6 · Meeting Minutes</span></div></div><div class="ch-card"><div class="ch-num">10</div><div class="ch-content"><h4>Culture and operating discipline</h4><p>Values turned into observable behaviors.</p></div></div><div class="ch-card"><div class="ch-num">11</div><div class="ch-content"><h4>Talent: hire, train, retain</h4><p>30-day onboarding and evidence-based interviews.</p><span class="ch-tag">T1 · Role Scorecard</span></div></div><div class="ch-card"><div class="ch-num">12</div><div class="ch-content"><h4>Financial control for non-financial owners</h4><p>Weekly cash flow, budget and A/R aging.</p><span class="ch-tag">T5 · Cash Flow</span></div></div><div class="ch-card"><div class="ch-num">13</div><div class="ch-content"><h4>Quality and service end to end</h4><p>The customer journey and checklists for each stage.</p></div></div><div class="ch-card"><div class="ch-num">14</div><div class="ch-content"><h4>Risk, compliance and continuity</h4><p>Risk matrix and a minimum viable continuity plan.</p><span class="ch-tag">T7 · Risk Plan</span></div></div><div class="ch-card"><div class="ch-num">15</div><div class="ch-content"><h4>The Global 1080 Toolkit</h4><p>How to organize and use all the templates.</p></div></div><div class="ch-card"><div class="ch-num">16</div><div class="ch-content"><h4>30–60–90 implementation plan</h4><p>From diagnosis to a system in place, phase by phase.</p><span class="ch-tag">T8 · 30–60–90 Plan</span></div></div></div>
+</div></section>
+<section class="proof-section"><div class="container">
+  <div class="section-header" style="margin-bottom:40px;"><span class="eyebrow">Who this book is for</span><h2>The system no one taught you when you opened your business</h2></div>
+  <div class="proof-grid"><div class="proof-card"><div class="proof-quote">"</div><p class="proof-text">I spent 3 years coordinating everything over WhatsApp. In the first month with the service SOP and the KPI dashboard, complaints dropped by half and I took my first vacation in two years.</p><div class="proof-author"><div class="proof-avatar">M</div><div><div class="proof-name">Miguel A.</div><div class="proof-role">Owner, maintenance company · Puerto Rico</div></div></div></div><div class="proof-card"><div class="proof-quote">"</div><p class="proof-text">The Authority Matrix was the most immediate change. I went from approving 40 things a day to approving only what really needs my judgment. I got almost 2 hours a day back.</p><div class="proof-author"><div class="proof-avatar">C</div><div><div class="proof-name">Carolina V.</div><div class="proof-role">General Manager, distribution company · Colombia</div></div></div></div><div class="proof-card"><div class="proof-quote">"</div><p class="proof-text">The weekly cash flow saved me from a cash crunch I didn't see coming. With 20 minutes a week, I now know exactly where cash will stand for the next 4 weeks.</p><div class="proof-author"><div class="proof-avatar">R</div><div><div class="proof-name">Roberto F.</div><div class="proof-role">Founder, B2B technology company · Mexico</div></div></div></div></div>
+</div></section>
+<section class="about-section" id="nosotros"><div class="container"><div class="about-grid">
+  <div class="about-text"><h2>Your business is <em>our business</em></h2><p>Global 1080 Business Solutions is a boutique strategy and operations consulting firm working across the U.S. mainland, Puerto Rico, Latin America and Brazil. We work directly with small business owners, managers and entrepreneurs who want stronger, more scalable operations that depend less on any one person.</p><p>The book and this toolkit come from more than 30 years of working with real businesses and solving real problems — not textbook theory.</p><ul class="about-services"><li>C-level strategic advisory</li><li>Operational diagnostics and efficiency</li><li>Management systems design for small businesses</li><li>Access to capital and growth strategy</li><li>Regional scale-up and market expansion</li></ul>
+    <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;"><a href="https://www.global1080.com" class="btn-primary">Visit global1080.com</a><a href="mailto:info@global1080.com" class="btn-outline" style="border-color:var(--navy); color:var(--navy);">Contact us</a></div>
+  </div>
+  <div class="about-card"><div class="about-card-logo">Global 1080</div><div class="about-card-sub">Business Solutions</div><p><strong style="color:var(--white);">Raúl Burgos</strong> — President and Managing Partner. C-level executive and strategy consultant with more than 30 years driving growth, expansion and operational transformation in the U.S., Latin America and Brazil.</p><p>He has led operations in telecommunications, fintech, technology and services, serving as CEO, COO and Director of Business Development and Marketing. MBA in International Commerce and Marketing.</p>
+    <p style="font-size:13px; color:rgba(255,255,255,.5);">Multilingual: English · Spanish · Portuguese</p>
+    <div class="contact-block">
+      <div class="contact-item">🌐 <a href="https://www.global1080.com">www.global1080.com</a></div>
+      <div class="contact-item">✉ <a href="mailto:info@global1080.com">info@global1080.com</a></div>
+      <div class="contact-item">☎ <a href="tel:+13054095747">+1 305 409 5747</a></div>
+      <div class="contact-item" style="color:rgba(255,255,255,.7); font-size:13px; margin-top:10px;">Book a free 30-minute conversation with a consultant.</div>
+      <div class="contact-item" style="color:rgba(255,255,255,.4); font-size:12px; margin-top:10px;">Did this book change something in your business? Tell us — the best stories may appear in future editions.</div>
+    </div>
+  </div>
+</div></div></section>
+<footer><div class="container">
+  <div class="footer-inner">
+    <div class="footer-logo">Global 1080<span>Business Solutions · www.global1080.com</span></div>
+    <div class="footer-links"><a href="https://www.global1080.com">Home</a><a href="#templates">Templates</a><a href="#capitulos">The book</a><a href="mailto:info@global1080.com">Contact</a></div>
+    <div class="footer-copy">© 2027 Global 1080 Business Solutions<br>All rights reserved</div>
+  </div>
+  <hr class="footer-divider">
+  <p style="font-size:11px; color:rgba(255,255,255,.4); text-align:center;">This toolkit is the free companion to Raúl Burgos's book <em>Manual del Dueño: Organización, Delegación y Control del Negocio</em> (The Owner's Manual) · Global 1080 Business Solutions. The templates are provided with no guarantee of specific results; each business should adapt the content to its own situation.</p>
+</div></footer>
+</body>
+</html>

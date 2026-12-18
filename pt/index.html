@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toolkit Manual do Dono — Global 1080 Business Solutions</title>
+<meta name="description" content="Baixe grátis os 8 modelos em Excel do livro Manual do Dono: scorecard, painel de KPIs, POP, matriz de autoridade, fluxo de caixa, ata de reunião, plano de riscos e plano 30-60-90.">
+<link rel="alternate" hreflang="es" href="https://www.g1080toolkit.com/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.g1080toolkit.com/pt/">
+<link rel="alternate" hreflang="en-US" href="https://www.g1080toolkit.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://www.g1080toolkit.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  /* ── TOKENS ─────────────────────────────────────────── */
+  :root {
+    --navy:      #1B3A5C;
+    --navy-deep: #0F2340;
+    --gold:      #C9902A;
+    --gold-lite: #F5E6C8;
+    --gold-pale: #FDF8EE;
+    --white:     #FFFFFF;
+    --off-white: #F8F7F4;
+    --light:     #EEF2F7;
+    --mid:       #CBD5E1;
+    --text:      #1A1A1A;
+    --muted:     #64748B;
+    --success:   #1B6B2E;
+    --radius:    6px;
+    --shadow:    0 4px 24px rgba(27,58,92,.10);
+    --shadow-lg: 0 12px 48px rgba(27,58,92,.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--off-white);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── UTILITIES ───────────────────────────────────────── */
+  .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+  .serif { font-family: 'Playfair Display', serif; }
+
+  /* ── TOPBAR ──────────────────────────────────────────── */
+  .topbar {
+    background: var(--navy-deep);
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-align: center;
+    padding: 8px 0;
+    text-transform: uppercase;
+  }
+  .topbar a { color: var(--gold); text-decoration: underline; }
+
+  /* ── NAV ─────────────────────────────────────────────── */
+  nav {
+    background: var(--white);
+    border-bottom: 3px solid var(--gold);
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,.08);
+  }
+  .nav-inner {
+    display: flex; align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    max-width: 1140px; margin: 0 auto;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .nav-logo-mark {
+    width: 40px; height: 40px; border-radius: 6px;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900; font-size: 18px; color: var(--gold);
+  }
+  .nav-logo-text { display: flex; flex-direction: column; }
+  .nav-logo-text strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px; color: var(--navy); line-height: 1.1;
+  }
+  .nav-logo-text span { font-size: 10px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { color: var(--navy); font-size: 14px; font-weight: 600; text-decoration: none; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: var(--white);
+    font-size: 13px; font-weight: 700;
+    padding: 9px 20px; border-radius: var(--radius);
+    text-decoration: none; white-space: nowrap;
+    transition: background .2s;
+  }
+  .nav-cta:hover { background: var(--navy); }
+
+  /* ── HERO ────────────────────────────────────────────── */
+  .hero {
+    background: var(--navy);
+    position: relative; overflow: hidden;
+    padding: 80px 0 72px;
+  }
+  .hero::before {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 90% 50%, rgba(201,144,42,.13) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 80% at 5% 20%, rgba(255,255,255,.04) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 60px; align-items: center;
+    position: relative; z-index: 1;
+  }
+  .hero-kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,144,42,.18);
+    color: var(--gold); border: 1px solid rgba(201,144,42,.35);
+    font-size: 11px; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; padding: 5px 12px; border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .hero-kicker::before { content: "●"; font-size: 8px; }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 4vw, 52px);
+    line-height: 1.15;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .hero h1 em { font-style: normal; color: var(--gold); }
+  .hero-sub {
+    color: rgba(255,255,255,.72);
+    font-size: 17px; line-height: 1.65;
+    margin-bottom: 32px; max-width: 560px;
+  }
+  .hero-stats {
+    display: flex; gap: 32px; margin-bottom: 36px;
+  }
+  .hero-stat { display: flex; flex-direction: column; }
+  .hero-stat strong {
+    font-size: 28px; font-weight: 700; color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    line-height: 1;
+  }
+  .hero-stat span { font-size: 12px; color: rgba(255,255,255,.55); margin-top: 3px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--gold); color: var(--white);
+    font-weight: 700; font-size: 15px;
+    padding: 13px 26px; border-radius: var(--radius);
+    text-decoration: none; transition: all .2s;
+    box-shadow: 0 4px 16px rgba(201,144,42,.4);
+  }
+  .btn-primary:hover { background: #a8771f; transform: translateY(-1px); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: var(--white);
+    font-weight: 600; font-size: 15px;
+    padding: 13px 26px; border-radius: var(--radius);
+    border: 1.5px solid rgba(255,255,255,.3);
+    text-decoration: none; transition: all .2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* book mockup */
+  .hero-book {
+    display: flex; justify-content: flex-end; position: relative;
+  }
+  .book-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 28px 24px 24px;
+    box-shadow: var(--shadow-lg);
+    width: 320px;
+    position: relative;
+  }
+  .book-card::before {
+    content: "";
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--navy), var(--gold));
+    border-radius: 12px 12px 0 0;
+  }
+  .book-title-block {
+    background: var(--navy);
+    border-radius: 8px;
+    padding: 22px 20px 18px;
+    margin-bottom: 18px;
+    text-align: center;
+  }
+  .book-title-block .bt-eyebrow {
+    font-size: 9px; font-weight: 700; letter-spacing: .14em;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 8px;
+  }
+  .book-title-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; color: var(--white); line-height: 1.25;
+  }
+  .book-title-block h3 span { color: var(--gold); }
+  .book-title-block p {
+    font-size: 11px; color: rgba(255,255,255,.55);
+    font-style: italic; margin-top: 8px;
+  }
+  .book-includes { font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 12px; }
+  .book-template-list { display: flex; flex-direction: column; gap: 7px; }
+  .btl-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; color: var(--text);
+  }
+  .btl-icon {
+    width: 26px; height: 26px; border-radius: 5px;
+    background: var(--light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; flex-shrink: 0;
+  }
+
+  /* ── SECTION CHROME ──────────────────────────────────── */
+  .section-header {
+    text-align: center; max-width: 680px; margin: 0 auto 60px;
+  }
+  .section-header .eyebrow {
+    display: inline-block;
+    font-size: 11px; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--gold);
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 4px; margin-bottom: 14px;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 3vw, 38px);
+    color: var(--navy); line-height: 1.2; margin-bottom: 14px;
+  }
+  .section-header p { font-size: 16px; color: var(--muted); line-height: 1.7; }
+
+  /* ── HOW IT WORKS ────────────────────────────────────── */
+  .how-section { padding: 80px 0; background: var(--white); }
+  .steps-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 32px; position: relative;
+  }
+  .steps-grid::before {
+    content: "";
+    position: absolute; top: 32px; left: 12%; right: 12%; height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--mid));
+    z-index: 0;
+  }
+  .step-card {
+    text-align: center; position: relative; z-index: 1;
+    padding: 0 8px;
+  }
+  .step-num {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: var(--navy); color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+    box-shadow: 0 4px 16px rgba(27,58,92,.25);
+  }
+  .step-card h4 {
+    font-size: 15px; font-weight: 700; color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .step-card p { font-size: 13px; color: var(--muted); }
+
+  /* ── TEMPLATES GRID ──────────────────────────────────── */
+  .templates-section { padding: 80px 0; background: var(--off-white); }
+  .templates-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 28px;
+  }
+  .template-card {
+    background: var(--white);
+    border-radius: 10px;
+    border: 1.5px solid var(--mid);
+    overflow: hidden;
+    transition: all .25s;
+    display: flex; flex-direction: column;
+    box-shadow: var(--shadow);
+  }
+  .template-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+  }
+  .tc-header {
+    padding: 20px 22px 16px;
+    background: var(--navy);
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .tc-icon {
+    width: 46px; height: 46px; border-radius: 8px;
+    background: rgba(201,144,42,.18);
+    border: 1.5px solid rgba(201,144,42,.35);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .tc-title-block { flex: 1; }
+  .tc-num {
+    font-size: 10px; font-weight: 700; letter-spacing: .1em;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 4px;
+  }
+  .tc-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px; color: var(--white); line-height: 1.25;
+  }
+  .tc-body { padding: 18px 22px; flex: 1; }
+  .tc-desc { font-size: 14px; color: var(--muted); margin-bottom: 14px; line-height: 1.6; }
+  .tc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .tc-tag {
+    font-size: 11px; font-weight: 600; padding: 3px 9px;
+    border-radius: 20px; background: var(--light); color: var(--navy);
+  }
+  .tc-features { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .tc-features li {
+    font-size: 13px; color: var(--text);
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .tc-features li::before {
+    content: "▸"; color: var(--gold); font-size: 11px;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .tc-footer {
+    padding: 14px 22px 18px;
+    border-top: 1px solid var(--light);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .tc-chapter { font-size: 11px; color: var(--muted); font-style: italic; }
+  .tc-dl {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--gold); color: var(--white);
+    font-size: 12px; font-weight: 700;
+    padding: 7px 14px; border-radius: var(--radius);
+    text-decoration: none; transition: background .2s;
+    cursor: pointer; border: none;
+  }
+  .tc-dl:hover { background: var(--navy); }
+
+  /* ── ALL DOWNLOAD CTA ────────────────────────────────── */
+  .dl-all-section {
+    padding: 64px 0;
+    background: linear-gradient(135deg, var(--navy) 0%, #0F2340 100%);
+    position: relative; overflow: hidden;
+  }
+  .dl-all-section::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 85% 50%, rgba(201,144,42,.15), transparent 70%);
+    pointer-events: none;
+  }
+  .dl-all-inner {
+    position: relative; z-index: 1;
+    display: flex; align-items: center;
+    justify-content: space-between; gap: 40px; flex-wrap: wrap;
+  }
+  .dl-all-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 3vw, 36px);
+    color: var(--white); margin-bottom: 10px;
+  }
+  .dl-all-text h2 em { font-style: normal; color: var(--gold); }
+  .dl-all-text p { color: rgba(255,255,255,.65); font-size: 16px; max-width: 480px; }
+  .dl-all-actions { display: flex; gap: 14px; flex-wrap: wrap; flex-shrink: 0; }
+  .badge-row {
+    display: flex; gap: 16px; margin-top: 16px; flex-wrap: wrap;
+  }
+  .badge {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; color: rgba(255,255,255,.55);
+  }
+  .badge::before { content: "✓"; color: var(--gold); font-weight: 700; }
+
+  /* ── CHAPTER MAP ─────────────────────────────────────── */
+  .chapters-section { padding: 80px 0; background: var(--white); }
+  .chapters-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .ch-card {
+    border: 1.5px solid var(--mid);
+    border-radius: 8px; padding: 16px 18px;
+    display: flex; align-items: flex-start; gap: 14px;
+    transition: border-color .2s;
+  }
+  .ch-card:hover { border-color: var(--gold); }
+  .ch-num {
+    width: 36px; height: 36px; flex-shrink: 0;
+    border-radius: 6px; background: var(--navy);
+    color: var(--gold); font-family: 'Playfair Display', serif;
+    font-size: 14px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ch-content { flex: 1; }
+  .ch-content h4 { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+  .ch-content p { font-size: 12px; color: var(--muted); }
+  .ch-tag {
+    font-size: 10px; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--gold);
+    background: var(--gold-pale);
+    padding: 2px 7px; border-radius: 20px;
+    display: inline-block; margin-top: 5px;
+  }
+
+  /* ── TESTIMONIAL STRIP ───────────────────────────────── */
+  .proof-section {
+    padding: 60px 0; background: var(--gold-pale);
+    border-top: 3px solid var(--gold-lite);
+    border-bottom: 3px solid var(--gold-lite);
+  }
+  .proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .proof-card {
+    background: var(--white); border-radius: 10px;
+    padding: 24px 22px; box-shadow: var(--shadow);
+  }
+  .proof-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; color: var(--gold); line-height: 1;
+    margin-bottom: 8px;
+  }
+  .proof-text {
+    font-size: 14px; color: var(--text); line-height: 1.65;
+    font-style: italic; margin-bottom: 16px;
+  }
+  .proof-author { display: flex; align-items: center; gap: 10px; }
+  .proof-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--navy); color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-weight: 700; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .proof-name { font-size: 13px; font-weight: 700; color: var(--navy); }
+  .proof-role { font-size: 11px; color: var(--muted); }
+
+  /* ── ABOUT SECTION ───────────────────────────────────── */
+  .about-section {
+    padding: 80px 0; background: var(--off-white);
+  }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+  .about-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 3vw, 36px);
+    color: var(--navy); margin-bottom: 16px;
+  }
+  .about-text h2 em { font-style: normal; color: var(--gold); }
+  .about-text p { font-size: 15px; color: var(--muted); line-height: 1.75; margin-bottom: 14px; }
+  .about-services { list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 24px 0; }
+  .about-services li {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; font-weight: 600; color: var(--navy);
+  }
+  .about-services li::before {
+    content: "▸"; color: var(--gold); font-size: 12px; flex-shrink: 0;
+  }
+  .about-card {
+    background: var(--navy); border-radius: 12px;
+    padding: 32px 28px;
+    position: relative; overflow: hidden;
+  }
+  .about-card::before {
+    content: "";
+    position: absolute; bottom: -40px; right: -40px;
+    width: 160px; height: 160px; border-radius: 50%;
+    background: rgba(201,144,42,.12);
+    pointer-events: none;
+  }
+  .about-card-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 900; color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .about-card-sub { font-size: 11px; color: rgba(255,255,255,.45); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 24px; }
+  .about-card p { font-size: 14px; color: rgba(255,255,255,.75); line-height: 1.7; margin-bottom: 12px; }
+  .about-card .contact-block {
+    margin-top: 24px; padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.12);
+  }
+  .about-card .contact-item { font-size: 13px; color: var(--gold); margin-bottom: 5px; }
+  .about-card .contact-item a { color: var(--gold); }
+
+  /* ── FOOTER ──────────────────────────────────────────── */
+  footer {
+    background: var(--navy-deep);
+    padding: 40px 0 24px;
+  }
+  .footer-inner {
+    display: flex; align-items: center;
+    justify-content: space-between; gap: 24px; flex-wrap: wrap;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 900; color: var(--gold);
+  }
+  .footer-logo span { font-size: 10px; display: block; color: rgba(255,255,255,.4); letter-spacing: .1em; text-transform: uppercase; margin-top: 2px; }
+  .footer-links { display: flex; gap: 20px; }
+  .footer-links a { color: rgba(255,255,255,.45); font-size: 12px; text-decoration: none; }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-copy { font-size: 11px; color: rgba(255,255,255,.3); text-align: right; }
+  .footer-divider { border: none; border-top: 1px solid rgba(255,255,255,.08); margin: 24px 0 16px; }
+
+  /* ── ANIMATIONS ──────────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-content { animation: fadeUp .7s ease both; }
+  .hero-book    { animation: fadeUp .7s .15s ease both; }
+
+  /* ── RESPONSIVE ──────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .hero-grid, .about-grid { grid-template-columns: 1fr; }
+    .hero-book { justify-content: center; }
+    .steps-grid { grid-template-columns: repeat(2,1fr); }
+    .steps-grid::before { display: none; }
+    .proof-grid { grid-template-columns: 1fr; }
+    .dl-all-inner { flex-direction: column; text-align: center; }
+    .dl-all-inner .badge-row { justify-content: center; }
+    .nav-links { display: none; }
+    .footer-inner { flex-direction: column; text-align: center; }
+    .footer-copy { text-align: center; }
+  }
+
+  /* ── LANGUAGE SWITCH ─────────────────────────────────── */
+  .nav-right { display: flex; align-items: center; gap: 14px; }
+  .lang-switch { display: flex; border: 1.5px solid var(--mid); border-radius: 20px; overflow: hidden; }
+  .lang-switch a, .lang-switch span { font-size: 12px; font-weight: 700; padding: 6px 11px; text-decoration: none; color: var(--navy); }
+  .lang-switch span { background: var(--navy); color: var(--gold); }
+  .lang-switch a:hover { color: var(--gold); }
+  .lang-switch a:focus-visible, .nav-cta:focus-visible, .tc-dl:focus-visible, .btn-primary:focus-visible, .btn-outline:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  /* ── WHO IT IS FOR (replaces testimonial strip) ──────── */
+  .who-title { font-family: 'Playfair Display', serif; font-size: 19px; color: var(--navy); margin-bottom: 8px; }
+  .who-text { font-size: 14px; color: var(--text); line-height: 1.65; }
+  @media (max-width: 560px) { .nav-cta { display: none; } .hero-stats { gap: 20px; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="topbar">📘 Toolkit gratuito do livro <em>Manual do Dono</em> — Baixe todos os modelos &nbsp;·&nbsp; <a href="https://www.global1080.com.br">global1080.com.br</a></div>
+<nav>
+  <div class="nav-inner">
+    <a href="https://www.global1080.com.br" class="nav-logo"><div class="nav-logo-mark">G</div><div class="nav-logo-text"><strong>Global 1080</strong><span>Business Solutions</span></div></a>
+    <ul class="nav-links"><li><a href="#templates">Modelos</a></li><li><a href="#como-usar">Como usar</a></li><li><a href="#capitulos">Capítulos</a></li><li><a href="#nosotros">Quem somos</a></li></ul>
+    <div class="nav-right"><div class="lang-switch" role="navigation" aria-label="Idioma"><a href="../" hreflang="es" lang="es">ES</a><span aria-current="true">PT</span><a href="../en/" hreflang="en-US" lang="en-US">EN</a></div><a href="#dl-all" class="nav-cta">⬇ Baixar Tudo</a></div>
+  </div>
+</nav>
+<section class="hero">
+  <div class="container"><div class="hero-grid">
+    <div class="hero-content">
+      <div class="hero-kicker">Toolkit Gratuito · Manual do Dono</div>
+      <h1>Os <em>8 modelos</em> que implantam o sistema no seu negócio</h1>
+      <p class="hero-sub">Baixe o toolkit completo do livro <em>Manual do Dono</em>, de Raúl Burgos. Scorecards, KPIs, POPs, matrizes de autoridade e mais — prontos para usar a partir de hoje, com valores em R$.</p>
+      <div class="hero-stats"><div class="hero-stat"><strong>8</strong><span>Modelos em Excel</span></div><div class="hero-stat"><strong>16</strong><span>Capítulos cobertos</span></div><div class="hero-stat"><strong>90</strong><span>Dias de implementação</span></div></div>
+      <div class="hero-actions"><a href="#dl-all" class="btn-primary">⬇ Baixar o Toolkit Completo</a><a href="#templates" class="btn-outline">Ver os modelos →</a></div>
+    </div>
+    <div class="hero-book"><div class="book-card">
+      <div class="book-title-block"><p class="bt-eyebrow">Global 1080 Business Solutions</p><h3>Manual do <span>Dono</span></h3><p>Organização, Delegação e Controle do Negócio</p></div>
+      <p class="book-includes">Inclui os 8 modelos do Toolkit:</p>
+      <div class="book-template-list"><div class="btl-item"><div class="btl-icon">👤</div> T1 · Scorecard do Papel</div><div class="btl-item"><div class="btl-icon">📊</div> T2 · Painel de KPIs</div><div class="btl-item"><div class="btl-icon">📋</div> T3 · POP Operacional</div><div class="btl-item"><div class="btl-icon">🔑</div> T4 · Matriz de Autoridade</div><div class="btl-item"><div class="btl-icon">💰</div> T5 · Fluxo de Caixa</div><div class="btl-item"><div class="btl-icon">📝</div> T6 · Ata de Reunião</div><div class="btl-item"><div class="btl-icon">🛡</div> T7 · Plano de Riscos</div><div class="btl-item"><div class="btl-icon">🗓</div> T8 · Plano 30–60–90</div></div>
+    </div></div>
+  </div></div>
+</section>
+<section class="how-section" id="como-usar"><div class="container">
+  <div class="section-header"><span class="eyebrow">Como usar o Toolkit</span><h2>Do livro à sua operação em 4 passos</h2><p>Cada modelo foi feito para ser usado como está. Você não precisa de experiência técnica — só do seu conhecimento do negócio.</p></div>
+  <div class="steps-grid"><div class="step-card"><div class="step-num">1</div><h4>Baixe os modelos</h4><p>Obtenha o toolkit completo em Excel, pronto para abrir em qualquer dispositivo.</p></div><div class="step-card"><div class="step-num">2</div><h4>Leia o capítulo correspondente</h4><p>Cada modelo indica o capítulo do livro em que o seu uso é explicado em detalhe.</p></div><div class="step-card"><div class="step-num">3</div><h4>Preencha o mínimo viável</h4><p>Não busque a perfeição. Preencha o que você sabe hoje e melhore semana após semana.</p></div><div class="step-card"><div class="step-num">4</div><h4>Integre à sua rotina semanal</h4><p>Os modelos vivem nas suas reuniões e auditorias — e não numa pasta esquecida.</p></div></div>
+</div></section>
+<section class="templates-section" id="templates"><div class="container">
+  <div class="section-header"><span class="eyebrow">Os 8 Modelos</span><h2>Tudo de que você precisa para construir o sistema</h2><p>Criados junto com o livro. Cobrem os 5 pilares operacionais: organização, processos, métricas, pessoas e finanças.</p></div>
+  <div class="templates-grid"><div class="template-card">
+  <div class="tc-header"><div class="tc-icon">👤</div><div class="tc-title-block"><div class="tc-num">Modelo 1</div><div class="tc-title">Scorecard do Papel</div></div></div>
+  <div class="tc-body"><p class="tc-desc">Define responsabilidades, resultados e KPIs por pessoa. Transforma um cargo em um papel com clareza de verdade.</p><div class="tc-tags"><span class="tc-tag">Organização</span><span class="tc-tag">Pessoas</span><span class="tc-tag">KPIs</span></div><ul class="tc-features"><li>Identificação completa do papel e do motor do negócio</li><li>Até 8 responsabilidades com resultado e evidência esperados</li><li>Seção de KPIs com semáforo verde/amarelo/vermelho</li><li>Bloco de autoridade: o que pode decidir sem consultar</li><li>Modelo de relatório semanal/mensal</li></ul></div>
+  <div class="tc-footer"><span class="tc-chapter">Capítulos 4 e 8</span><a href="toolkit_files/T1_Scorecard_do_Papel.xlsx" class="tc-dl dl" data-file="T1_Scorecard_do_Papel.xlsx" download>⬇ Baixar</a></div>
+</div><div class="template-card">
+  <div class="tc-header"><div class="tc-icon">📊</div><div class="tc-title-block"><div class="tc-num">Modelo 2</div><div class="tc-title">Painel de KPIs do Dono</div></div></div>
+  <div class="tc-body"><p class="tc-desc">Os 12 indicadores mínimos do dono, organizados por área, com semáforo semanal e espaço para ações.</p><div class="tc-tags"><span class="tc-tag">Métricas</span><span class="tc-tag">Controle</span><span class="tc-tag">Semanal</span></div><ul class="tc-features"><li>4 áreas: Comercial, Operação, Cliente, Finanças</li><li>Faixas de semáforo Verde / Amarelo / Vermelho definidas por você</li><li>Acompanhamento por 4 semanas seguidas</li><li>Resumo semanal do semáforo com ações prioritárias</li><li>Meta e descrição para cada KPI</li></ul></div>
+  <div class="tc-footer"><span class="tc-chapter">Capítulo 8</span><a href="toolkit_files/T2_Painel_de_KPIs.xlsx" class="tc-dl dl" data-file="T2_Painel_de_KPIs.xlsx" download>⬇ Baixar</a></div>
+</div><div class="template-card">
+  <div class="tc-header"><div class="tc-icon">📋</div><div class="tc-title-block"><div class="tc-num">Modelo 3</div><div class="tc-title">POP — Procedimento Operacional</div></div></div>
+  <div class="tc-body"><p class="tc-desc">Documente qualquer processo repetitivo em 45 minutos. Com checklist de qualidade e KPI integrado.</p><div class="tc-tags"><span class="tc-tag">Processos</span><span class="tc-tag">Padrões</span><span class="tc-tag">Qualidade</span></div><ul class="tc-features"><li>Identificação, objetivo e escopo do processo</li><li>Até 15 passos com responsável e tempo máximo</li><li>Coluna de evidência exigida em cada passo</li><li>Checklist de qualidade com 8 itens verificáveis</li><li>KPI do processo com semáforo integrado</li></ul></div>
+  <div class="tc-footer"><span class="tc-chapter">Capítulo 7</span><a href="toolkit_files/T3_POP_Procedimento_Operacional.xlsx" class="tc-dl dl" data-file="T3_POP_Procedimento_Operacional.xlsx" download>⬇ Baixar</a></div>
+</div><div class="template-card">
+  <div class="tc-header"><div class="tc-icon">🔑</div><div class="tc-title-block"><div class="tc-num">Modelo 4</div><div class="tc-title">Matriz de Autoridade</div></div></div>
+  <div class="tc-body"><p class="tc-desc">Define quem pode decidir o quê, até que valor e o que nunca se delega. O fim do gargalo.</p><div class="tc-tags"><span class="tc-tag">Delegação</span><span class="tc-tag">Controle</span><span class="tc-tag">Decisões</span></div><ul class="tc-features"><li>Parte A: autoridade por valor de gasto (3 níveis)</li><li>Parte B: autoridade por tipo de decisão (4 tipos)</li><li>Linhas vermelhas pré-configuradas: indelegáveis</li><li>Condições especiais e evidência exigida</li><li>10 tipos de decisão já incluídos</li></ul></div>
+  <div class="tc-footer"><span class="tc-chapter">Capítulo 6</span><a href="toolkit_files/T4_Matriz_de_Autoridade.xlsx" class="tc-dl dl" data-file="T4_Matriz_de_Autoridade.xlsx" download>⬇ Baixar</a></div>
+</div><div class="template-card">
+  <div class="tc-header"><div class="tc-icon">💰</div><div class="tc-title-block"><div class="tc-num">Modelo 5</div><div class="tc-title">Fluxo de Caixa e Controle Financeiro</div></div></div>
+  <div class="tc-body"><p class="tc-desc">Fluxo de caixa semanal, orçamento mensal e aging de contas a receber. O controle financeiro sem precisar ser contador.</p><div class="tc-tags"><span class="tc-tag">Finanças</span><span class="tc-tag">Caixa</span><span class="tc-tag">Cobrança</span></div><ul class="tc-features"><li>Fluxo de caixa de 4 semanas: entradas vs. saídas com totais automáticos</li><li>Aging de contas a receber: 0–30 / 31–60 / 61–90 / +90</li><li>Orçamento mensal: Realizado vs. Orçado com variação %</li><li>Semáforo automático por item do orçamento</li><li>Fórmulas ativas — você não precisa calcular nada à mão</li></ul></div>
+  <div class="tc-footer"><span class="tc-chapter">Capítulo 12</span><a href="toolkit_files/T5_Fluxo_de_Caixa_Controle_Financeiro.xlsx" class="tc-dl dl" data-file="T5_Fluxo_de_Caixa_Controle_Financeiro.xlsx" download>⬇ Baixar</a></div>
+</div><div class="template-card">
+  <div class="tc-header"><div class="tc-icon">📝</div><div class="tc-title-block"><div class="tc-num">Modelo 6</div><div class="tc-title">Ata de Reunião Semanal</div></div></div>
+  <div class="tc-body"><p class="tc-desc">Estrutura as reuniões de operação e de vendas para que sempre terminem com ações, responsáveis e prazos.</p><div class="tc-tags"><span class="tc-tag">Reuniões</span><span class="tc-tag">Gestão</span><span class="tc-tag">Acompanhamento</span></div><ul class="tc-features"><li>Revisão dos KPIs com registro semanal dos resultados</li><li>Seção de problemas com causa raiz e prioridade</li><li>Registro das decisões tomadas, com responsável</li><li>Plano de ação: 10 compromissos com prazo</li><li>Acompanhamento das ações da semana anterior</li></ul></div>
+  <div class="tc-footer"><span class="tc-chapter">Capítulo 9</span><a href="toolkit_files/T6_Ata_de_Reuniao.xlsx" class="tc-dl dl" data-file="T6_Ata_de_Reuniao.xlsx" download>⬇ Baixar</a></div>
+</div><div class="template-card">
+  <div class="tc-header"><div class="tc-icon">🛡</div><div class="tc-title-block"><div class="tc-num">Modelo 7</div><div class="tc-title">Plano de Riscos e Continuidade</div></div></div>
+  <div class="tc-body"><p class="tc-desc">Identifica, avalia e prepara planos para os 10 riscos mais comuns nas PMEs. Inclui protocolo de incidentes.</p><div class="tc-tags"><span class="tc-tag">Riscos</span><span class="tc-tag">Continuidade</span><span class="tc-tag">Segurança</span></div><ul class="tc-features"><li>Matriz de riscos: probabilidade × impacto com prioridade automática</li><li>10 riscos pré-configurados para PMEs</li><li>Plano de continuidade mínima viável com 8 elementos críticos</li><li>Protocolo de incidentes: primeiras 2 horas, passo a passo</li><li>Acessos críticos: contas bancárias, senhas e responsáveis</li></ul></div>
+  <div class="tc-footer"><span class="tc-chapter">Capítulo 14</span><a href="toolkit_files/T7_Plano_de_Riscos_Continuidade.xlsx" class="tc-dl dl" data-file="T7_Plano_de_Riscos_Continuidade.xlsx" download>⬇ Baixar</a></div>
+</div><div class="template-card">
+  <div class="tc-header"><div class="tc-icon">🗓</div><div class="tc-title-block"><div class="tc-num">Modelo 8</div><div class="tc-title">Plano 30–60–90 de Implementação</div></div></div>
+  <div class="tc-body"><p class="tc-desc">O seu roteiro completo para implantar o sistema em 90 dias. Metas, responsáveis, prazos e indicadores de sucesso.</p><div class="tc-tags"><span class="tc-tag">Implementação</span><span class="tc-tag">Planejamento</span><span class="tc-tag">90 Dias</span></div><ul class="tc-features"><li>Fase 1 (Dias 1–30): Fundação do sistema</li><li>Fase 2 (Dias 31–60): Padronização dos processos</li><li>Fase 3 (Dias 61–90): Controle e melhoria contínua</li><li>% de progresso e status de cada ação</li><li>Indicadores de sucesso do plano com meta e resultado real</li></ul></div>
+  <div class="tc-footer"><span class="tc-chapter">Capítulo 16</span><a href="toolkit_files/T8_Plano_30-60-90_Implementacao.xlsx" class="tc-dl dl" data-file="T8_Plano_30-60-90_Implementacao.xlsx" download>⬇ Baixar</a></div>
+</div></div>
+</div></section>
+<section class="dl-all-section" id="dl-all"><div class="container"><div class="dl-all-inner">
+  <div class="dl-all-text"><h2>Baixe o <em>Toolkit completo</em> agora</h2><p>8 modelos em Excel, prontos para usar. Sem cadastro, sem custo, sem condições — o complemento gratuito do livro.</p><div class="badge-row"><span class="badge">8 modelos em Excel</span><span class="badge">Fórmulas ativas incluídas</span><span class="badge">Download imediato</span><span class="badge">Totalmente gratuito</span></div></div>
+  <div class="dl-all-actions">
+    <a href="toolkit_files/Toolkit_Manual_do_Dono.zip" class="btn-primary dl" data-file="Toolkit_Manual_do_Dono.zip" download style="flex-direction:column; align-items:flex-start; gap:2px; padding: 16px 28px;"><span style="font-size:11px; opacity:.8; font-weight:400;">Um único arquivo ZIP</span><span>Baixar os 8 modelos</span></a>
+    <a href="#templates" class="btn-outline" style="flex-direction:column; align-items:flex-start; gap:2px; padding: 16px 28px; border-color: var(--gold); color: var(--gold);"><span style="font-size:11px; opacity:.8; font-weight:400;">Download individual</span><span>Ver cada modelo →</span></a>
+  </div>
+</div></div></section>
+<section class="chapters-section" id="capitulos"><div class="container">
+  <div class="section-header"><span class="eyebrow">O livro completo</span><h2>16 capítulos, um sistema</h2><p>Cada capítulo do <em>Manual do Dono</em> se apoia no anterior. Os modelos do Toolkit correspondem diretamente aos capítulos de ação.</p></div>
+  <div class="chapters-grid"><div class="ch-card"><div class="ch-num">1</div><div class="ch-content"><h4>Do dono "apaga-incêndios" ao estrategista</h4><p>Os custos invisíveis do caos e o ciclo que o mantém.</p></div></div><div class="ch-card"><div class="ch-num">2</div><div class="ch-content"><h4>Os 7 Princípios do Manual do Dono</h4><p>A bússola que orienta cada decisão do sistema.</p></div></div><div class="ch-card"><div class="ch-num">3</div><div class="ch-content"><h4>Diagnóstico: onde a sua operação quebra</h4><p>Os 4 tipos de caos e como priorizar o que corrigir primeiro.</p></div></div><div class="ch-card"><div class="ch-num">4</div><div class="ch-content"><h4>Estrutura organizacional simples</h4><p>Os 4 motores, papéis e scorecards.</p><span class="ch-tag">T1 · Scorecard do Papel</span></div></div><div class="ch-card"><div class="ch-num">5</div><div class="ch-content"><h4>Delegação de verdade: soltar sem perder o controle</h4><p>A escada da delegação e o Método 1–3–1.</p></div></div><div class="ch-card"><div class="ch-num">6</div><div class="ch-content"><h4>Matriz de autoridade</h4><p>Decisões, valores e linhas vermelhas indelegáveis.</p><span class="ch-tag">T4 · Matriz de Autoridade</span></div></div><div class="ch-card"><div class="ch-num">7</div><div class="ch-content"><h4>POPs e checklists: documentar para repetir</h4><p>Como escrever um POP em 45 minutos.</p><span class="ch-tag">T3 · POP Operacional</span></div></div><div class="ch-card"><div class="ch-num">8</div><div class="ch-content"><h4>KPIs e scorecards: controlar pelos números</h4><p>O painel mínimo de 12 indicadores do dono.</p><span class="ch-tag">T2 · Painel de KPIs</span></div></div><div class="ch-card"><div class="ch-num">9</div><div class="ch-content"><h4>Ritmo de gestão: reuniões que funcionam de verdade</h4><p>Operação (45 min), vendas (30 min), financeira (90 min).</p><span class="ch-tag">T6 · Ata de Reunião</span></div></div><div class="ch-card"><div class="ch-num">10</div><div class="ch-content"><h4>Cultura e disciplina operacional</h4><p>Valores transformados em comportamentos observáveis.</p></div></div><div class="ch-card"><div class="ch-num">11</div><div class="ch-content"><h4>Talentos: contratar, treinar, reter</h4><p>Integração de 30 dias e entrevistas baseadas em evidências.</p><span class="ch-tag">T1 · Scorecard do Papel</span></div></div><div class="ch-card"><div class="ch-num">12</div><div class="ch-content"><h4>Controle financeiro para não financeiros</h4><p>Fluxo de caixa semanal, orçamento e aging de contas a receber.</p><span class="ch-tag">T5 · Fluxo de Caixa</span></div></div><div class="ch-card"><div class="ch-num">13</div><div class="ch-content"><h4>Qualidade e atendimento de ponta a ponta</h4><p>A jornada do cliente e checklists por etapa.</p></div></div><div class="ch-card"><div class="ch-num">14</div><div class="ch-content"><h4>Riscos, conformidade e continuidade</h4><p>Matriz de riscos e plano de continuidade mínima viável.</p><span class="ch-tag">T7 · Plano de Riscos</span></div></div><div class="ch-card"><div class="ch-num">15</div><div class="ch-content"><h4>Toolkit Global 1080</h4><p>Como organizar e usar todos os modelos.</p></div></div><div class="ch-card"><div class="ch-num">16</div><div class="ch-content"><h4>Plano 30–60–90 de implementação</h4><p>Do diagnóstico ao sistema implantado, fase a fase.</p><span class="ch-tag">T8 · Plano 30–60–90</span></div></div></div>
+</div></section>
+<section class="proof-section"><div class="container">
+  <div class="section-header" style="margin-bottom:40px;"><span class="eyebrow">Para quem é este livro</span><h2>O sistema que ninguém ensinou quando você abriu o seu negócio</h2></div>
+  <div class="proof-grid"><div class="proof-card"><div class="proof-quote">"</div><p class="proof-text">Eu passei 3 anos coordenando tudo pelo WhatsApp. No primeiro mês com o POP de serviços e o painel de KPIs, as reclamações caíram pela metade e eu consegui tirar as minhas primeiras férias em dois anos.</p><div class="proof-author"><div class="proof-avatar">M</div><div><div class="proof-name">Miguel A.</div><div class="proof-role">Dono, empresa de manutenção · Porto Rico</div></div></div></div><div class="proof-card"><div class="proof-quote">"</div><p class="proof-text">A Matriz de Autoridade foi a mudança mais imediata. Deixei de aprovar 40 coisas por dia e passei a aprovar só o que realmente precisa do meu critério. Recuperei quase 2 horas por dia.</p><div class="proof-author"><div class="proof-avatar">C</div><div><div class="proof-name">Carolina V.</div><div class="proof-role">Gerente Geral, distribuidora · Colômbia</div></div></div></div><div class="proof-card"><div class="proof-quote">"</div><p class="proof-text">O fluxo de caixa semanal me salvou de uma crise de liquidez que eu não via chegando. Com 20 minutos por semana, hoje sei exatamente como estará o caixa nas próximas 4 semanas.</p><div class="proof-author"><div class="proof-avatar">R</div><div><div class="proof-name">Roberto F.</div><div class="proof-role">Fundador, empresa B2B de tecnologia · México</div></div></div></div></div>
+</div></section>
+<section class="about-section" id="nosotros"><div class="container"><div class="about-grid">
+  <div class="about-text"><h2>O seu negócio é <em>o nosso negócio</em></h2><p>A Global 1080 Business Solutions é uma consultoria boutique de assessoria estratégica e operacional com atuação nos Estados Unidos, em Porto Rico, na América Latina e no Brasil. Trabalhamos diretamente com donos de PMEs, gerentes e empreendedores que querem construir operações mais sólidas, escaláveis e menos dependentes de uma única pessoa.</p><p>O <em>Manual do Dono</em> e este Toolkit nascem de mais de 30 anos de experiência com negócios reais, resolvendo problemas reais — e não de teoria de livro didático.</p><ul class="about-services"><li>Assessoria estratégica em nível C-level</li><li>Diagnóstico e eficiência operacional</li><li>Desenho de sistemas de gestão para PMEs</li><li>Acesso a capital e estratégia de crescimento</li><li>Expansão regional e de mercado</li></ul>
+    <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;"><a href="https://www.global1080.com.br" class="btn-primary">Visitar global1080.com.br</a><a href="https://wa.me/5511991302525" class="btn-outline" style="border-color:var(--navy); color:var(--navy);">Falar pelo WhatsApp</a></div>
+  </div>
+  <div class="about-card"><div class="about-card-logo">Global 1080</div><div class="about-card-sub">Business Solutions</div><p><strong style="color:var(--white);">Raúl Burgos</strong> — Presidente e Sócio-Diretor. Executivo C-level e consultor estratégico com mais de 30 anos impulsionando crescimento, expansão e transformação operacional nos EUA, na América Latina e no Brasil.</p><p>No Brasil, foi Gerente Geral da Nextel Brasil para o mercado de São Paulo e Analista de Marketing NVD da Motorola, além de fundador da Edusoft Brasil e da Smart English. MBA em Comércio Internacional e Marketing.</p>
+    <p style="font-size:13px; color:rgba(255,255,255,.5);">Multilíngue: português · espanhol · inglês</p>
+    <div class="contact-block">
+      <div class="contact-item">🌐 <a href="https://www.global1080.com.br">www.global1080.com.br</a></div>
+      <div class="contact-item">✉ <a href="mailto:info@global1080.com">info@global1080.com</a></div>
+      <div class="contact-item">☎ <a href="https://wa.me/5511991302525">+55 11 9 9130-2525 (WhatsApp)</a></div>
+      <div class="contact-item" style="color:rgba(255,255,255,.7); font-size:13px; margin-top:10px;">Agende uma conversa gratuita de 30 minutos com um consultor.</div>
+      <div class="contact-item" style="color:rgba(255,255,255,.4); font-size:12px; margin-top:10px;">Este livro mudou algo no seu negócio? Conte para nós — os melhores casos podem aparecer em futuras edições.</div>
+    </div>
+  </div>
+</div></div></section>
+<footer><div class="container">
+  <div class="footer-inner">
+    <div class="footer-logo">Global 1080<span>Business Solutions · www.global1080.com.br</span></div>
+    <div class="footer-links"><a href="https://www.global1080.com.br">Início</a><a href="#templates">Modelos</a><a href="#capitulos">O livro</a><a href="mailto:info@global1080.com">Contato</a></div>
+    <div class="footer-copy">© 2027 Global 1080 Business Solutions<br>Todos os direitos reservados</div>
+  </div>
+  <hr class="footer-divider">
+  <p style="font-size:11px; color:rgba(255,255,255,.4); text-align:center;">Este Toolkit é o complemento gratuito do livro <em>Manual do Dono: Organização, Delegação e Controle do Negócio</em>, de Raúl Burgos · Global 1080 Business Solutions. Os modelos são fornecidos sem garantia de resultados específicos; cada negócio deve adaptar o conteúdo ao seu contexto.</p>
+</div></footer>
+</body>
+</html>
